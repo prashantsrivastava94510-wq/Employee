@@ -107,6 +107,10 @@ namespace Employee.Controllers
                     token,
                     new CookieOptions
                     {
+
+
+
+
                         HttpOnly = true,
                         Secure = Request.IsHttps,
                         SameSite = SameSiteMode.Lax,
