@@ -1,0 +1,67 @@
+﻿@model IEnumerable<Employee.Models.EmployeeModel>
+
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<h2>Employee Management System</h2>
+
+<p>
+    <a asp-action="Create">Add New Employee</a>
+</p>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Mobile Number</th>
+            <th>Gender</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@employee.EmployeeId</td>
+                <td>@employee.FirstName</td>
+                <td>@employee.LastName</td>
+                <td>@employee.Email</td>
+                <td>@employee.MobileNumber</td>
+                <td>@employee.Gender</td>
+                <td>@employee.Department</td>
+                <td>@employee.Salary</td>
+
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@employee.EmployeeId">Details</a>
+
+                    |
+
+                    <a asp-action="Edit"
+                       asp-route-id="@employee.EmployeeId">Edit</a>
+
+                    |
+
+                    <form asp-action="Delete"
+                          asp-route-id="@employee.EmployeeId"
+                          method="post"
+                          style="display:inline">
+
+                        <button type="submit"
+                                onclick="return confirm('Are you sure you want to delete this employee?')">
+                            Delete
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

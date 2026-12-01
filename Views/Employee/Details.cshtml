@@ -1,0 +1,55 @@
+﻿@model Employee.Models.EmployeeModel
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<h2> Employee Details</h2>
+<table border="1" cellpadding="10"> 
+    <tr>
+        <th> Employee Id</th>
+        <th>@Model.EmployeeId</th>
+    </tr>
+    <tr>
+        <th>Last Name</th>
+        <th>@Model.LastName</th>
+    </tr>
+
+
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+
+    <tr>
+        <th>Mobile Number</th>
+        <td>@Model.MobileNumber</td>
+    </tr>
+
+    <tr>
+        <th>Gender</th>
+        <td>@Model.Gender</td>
+    </tr>
+
+    <tr>
+        <th>Department</th>
+        <td>@Model.Department</td>
+    </tr>
+
+    <tr>
+        <th>Salary</th>
+        <td>@Model.Salary</td>
+    </tr>
+
+    <tr>
+        <th>Created At</th>
+        <td>@Model.CreatedAt</td>
+    </tr>
+
+</table>
+
+<br />
+
+<a asp-action="Index">Back to List</a>
+
+<a asp-action="Edit" asp-route-id="@Model.EmployeeId">Edit</a>

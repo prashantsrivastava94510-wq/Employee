@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, Administrator!</p>
+
+                <h5>Employee Management</h5>
+                <p>View and manage all employees.</p>
+                <a asp-controller="Employee"
+                   asp-action="Index"
+                   class="btn btn-primary">
+                    View Employees
+                </a>
+            </div>
+    
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Add Employee</h5>
+                <p>Create a new employee record.</p>
+                <a asp-controller="Employee"
+                   asp-action="Create"
+                   class="btn btn-success">
+                    Add Employee
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Account</h5>
+                <p>Logout from Admin account.</p>
+                <a asp-controller="Auth"
+                   asp-action="Logout"
+                   class="btn btn-danger">
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

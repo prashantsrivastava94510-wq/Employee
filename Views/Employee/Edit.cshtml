@@ -1,0 +1,78 @@
+﻿@model Employee.Models.EmployeeModel
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<h2>Edit Employee</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="EmployeeId" />
+
+    <div>
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" />
+        <span asp-validation-for="FirstName"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" />
+        <span asp-validation-for="LastName"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="MobileNumber"></label>
+        <input asp-for="MobileNumber" />
+        <span asp-validation-for="MobileNumber"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Gender"></label>
+        <select asp-for="Gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <span asp-validation-for="Gender"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Department"></label>
+        <input asp-for="Department" />
+        <span asp-validation-for="Department"></span>
+    </div>
+
+    <br />
+
+    <div>
+        <label asp-for="Salary"></label>
+        <input asp-for="Salary" type="number" step="0.01" />
+        <span asp-validation-for="Salary"></span>
+    </div>
+
+    <br />
+
+    <button type="submit">Update Employee</button>
+
+    <a asp-action="Index">Back</a>
+
+</form>
